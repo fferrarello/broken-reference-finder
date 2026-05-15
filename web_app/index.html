@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reference & Asset Finder | Scene Health Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <div class="title-group">
+                <h1>Health Dashboard</h1>
+                <p style="color: var(--text-dim);">Broken Reference & Asset Validator</p>
+            </div>
+            <div class="actions">
+                <div class="status-bar">
+                    <span class="status-dot" id="status-maya"></span> Maya
+                    <span class="status-dot" id="status-unreal"></span> Unreal
+                </div>
+                <div class="path-input-group">
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="text" id="project-path" placeholder="Target Project/File Path" class="path-input">
+                        <button class="btn btn-ghost" id="refresh-path" title="Refresh Path">🔄</button>
+                    </div>
+                    <div id="working-path" class="working-path-display">No path selected</div>
+                </div>
+                <button class="btn btn-ghost" id="scan-maya">Scan Maya</button>
+                <button class="btn btn-ghost" style="color: var(--primary-unreal);" id="scan-unreal">Scan Unreal</button>
+                <button class="btn btn-primary" id="fix-all">Fix All Suggestions</button>
+            </div>
+        </header>
+
+        <div id="error-display" class="error-banner" style="display: none;"></div>
+
+        <div class="stats-grid">
+            <!-- Stats as before -->
+            <div class="stat-card">
+                <div class="stat-label">Broken Refs</div>
+                <div class="stat-value" id="count-refs">0</div>
+                <div class="badge badge-ref">CRITICAL</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Missing Textures</div>
+                <div class="stat-value" id="count-tex">0</div>
+                <div class="badge badge-tex">WARNING</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Naming Issues</div>
+                <div class="stat-value" id="count-naming">0</div>
+                <div class="badge badge-name">CONVENTION</div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="results-section">
+                <div class="filter-bar">
+                    <button class="btn btn-ghost" data-filter="all">All Issues</button>
+                    <button class="btn btn-ghost" data-filter="Reference">References</button>
+                    <button class="btn btn-ghost" data-filter="Texture">Textures</button>
+                    <button class="btn btn-ghost" data-filter="Naming">Naming</button>
+                </div>
+
+                <div class="issue-list" id="issue-container">
+                    <div style="text-align: center; padding: 3rem; color: var(--text-dim);">
+                        Click "Scan" to begin health check...
+                    </div>
+                </div>
+            </div>
+
+            <div class="log-section">
+                <div class="log-header">
+                    Operation Log
+                    <button class="btn btn-ghost" style="font-size: 0.6rem; padding: 2px 8px; float: right;" id="clear-log">Clear</button>
+                </div>
+                <div class="log-console" id="log-console">
+                    <div class="log-entry">Waiting for input...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
