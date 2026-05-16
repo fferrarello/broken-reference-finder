@@ -83,13 +83,25 @@ class MayaBridgeHandler(BaseHTTPRequestHandler):
             node = params.get('node', [None])[0]
             sug = params.get('suggestion', [None])[0]
             type_issue = params.get('type', [None])[0]
+            
             # Solo podemos hacer fix en vivo si es la escena abierta
-            if cmds.objExists(node):
-                if type_issue in ['Reference', 'Texture']:
+            success = False
+            if cmds.objExists(node) or (type_issue == 'Reference' and any(ref for ref in cmds.ls(type='reference') if ref == node)):
+                if type_issue == 'Texture':
                     utils.executeInMainThreadWithResult(lambda: cmds.setAttr(f"{node}.fileTextureName", sug, type="string") if cmds.nodeType(node)=='file' else None)
+                    success = True
+                elif type_issue == 'Reference':
+                    def do_ref_fix():
+                        try:
+                            cmds.file(sug, loadReference=node)
+                            return True
+                        except: return False
+                    success = utils.executeInMainThreadWithResult(do_ref_fix)
                 else:
                     utils.executeInMainThreadWithResult(cmds.rename, node, sug)
-            self.wfile.write(json.dumps({"status": "Success"}).encode())
+                    success = True
+            
+            self.wfile.write(json.dumps({"status": "Success" if success else "Fail"}).encode())
 
 def start_server():
     try:

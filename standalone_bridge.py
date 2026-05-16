@@ -53,6 +53,13 @@ class StandaloneRefFinder:
             with open(file_path, 'r') as f:
                 content = f.read()
             
+            # Create a backup before modifying
+            backup_path = file_path + ".bak"
+            if not os.path.exists(backup_path):
+                with open(backup_path, 'w') as f_bak:
+                    f_bak.write(content)
+                print(f"Created backup: {backup_path}")
+            
             # Simple but effective search and replace for paths and names
             new_content = content.replace(old_value, new_value)
             

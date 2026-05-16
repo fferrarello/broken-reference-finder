@@ -46,9 +46,11 @@ class UnrealRefFinder:
         try:
             if item_data.get("source") == "Actor":
                 actor = item_data.get("actor_ptr")
-                if actor:
-                    actor.set_actor_label(new_name)
-                    return True
+                if actor and unreal.EditorLevelLibrary.get_all_level_actors(): # Check if scene is still loaded
+                    try:
+                        actor.set_actor_label(new_name)
+                        return True
+                    except: return False
             else:
                 obj_path = item_data.get("path")
                 new_path = f"{obj_path.rsplit('/', 1)[0]}/{new_name}"

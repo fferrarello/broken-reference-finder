@@ -80,7 +80,22 @@ The project is divided into several "Bridges" that communicate via HTTP:
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
+## ⚠️ Errores Conocidos (Known Issues)
+
+- **Conflictos de Puertos**: Los bridges fallan silenciosamente si los puertos `8001` (Maya) o `8003` (Unreal) ya están ocupados por otra instancia o aplicación.
+- **Escaneo Standalone (.ma)**: El escaneo de archivos Maya ASCII usa expresiones regulares. Rutas extremadamente complejas o con caracteres especiales escapados podrían no ser detectadas correctamente.
+- **Estabilidad de Punteros en Unreal**: Si se eliminan actores en la escena de Unreal después de un escaneo pero antes de aplicar un "Fix", el bridge puede fallar al intentar acceder a una referencia inválida.
+- **Políticas de CORS**: Algunos navegadores bloquean peticiones desde `file://` a `localhost`. Se recomienda ejecutar el dashboard a través de un servidor local si esto ocurre.
+
+## 🛠 Fixes a Futuro (Roadmap)
+
+- [ ] **Soporte para Archivos Binarios (.mb)**: Integrar `maya.standalone` para permitir el escaneo de archivos binarios sin abrir la interfaz de Maya.
+- [ ] **Sistema de Backups**: Implementar la creación automática de archivos `.bak` antes de realizar reemplazos de texto en modo standalone.
+- [ ] **Soporte para Deshacer (Undo)**: Envolver todas las operaciones de "Fix" en bloques de transacciones (`undoInfo` en Maya y `ScopedEditorTransaction` en Unreal).
+- [ ] **Relinking Avanzado**: Mejorar el relinking de referencias en Maya para manejar múltiples namespaces y referencias anidadas.
+- [ ] **Asignación Dinámica de Puertos**: Permitir que los bridges busquen puertos libres automáticamente y notifiquen al Dashboard.
+
 ---
 
-**Developed for Technical Art Pipelines.**
-*Ensuring your assets stay linked and your project stays clean.*
+**Desarrollado para Pipelines de Technical Art.**
+*Asegurando que tus assets permanezcan vinculados y tu proyecto limpio.*
